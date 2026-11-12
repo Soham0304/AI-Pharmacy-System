@@ -157,12 +157,6 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Create `.env` file:
-
-```env
-GROQ_API_KEY=your_groq_api_key
-```
-
 Run FastAPI server:
 
 ```bash
