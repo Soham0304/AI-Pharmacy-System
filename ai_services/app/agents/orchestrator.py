@@ -8,7 +8,6 @@ from app.agents.tools import get_all_tools
 
 load_dotenv()
 
-print("GROQ KEY:", os.getenv("GROQ_API_KEY"))
 
 langfuse_handler = CallbackHandler(
     public_key=os.getenv("LANGFUSE_PUBLIC_KEY", ""),

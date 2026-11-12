@@ -1,7 +1,23 @@
+# Environment variables and secrets
 .env
+.env.*
+
+# Python
 venv/
-node_modules/
-target/
 __pycache__/
-.idea/
+*.py[cod]
+
+# Node
+node_modules/
 dist/
+
+# Java
+target/
+
+# IDE
+.idea/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
