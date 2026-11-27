@@ -1,8 +1,10 @@
 from langchain.tools import tool
+import os
 import httpx
 from typing import Optional
 
-BASE_URL = "http://localhost:8000"
+# The tools call this same app, so they must use the port it is running on
+BASE_URL = f"http://127.0.0.1:{os.getenv('PORT', '8000')}"
 
 @tool
 async def check_medicine_stock(medicine_name: str) -> str:

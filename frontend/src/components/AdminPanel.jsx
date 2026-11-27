@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const API = "http://localhost:8080";
+const API = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 function StatCard({ label, value, icon, accent }) {
   return (
@@ -103,7 +103,7 @@ export default function AdminPanel() {
           </svg>
           <strong>{alerts.length} refill alert{alerts.length > 1 ? "s" : ""}</strong>
           {alerts.slice(0, 2).map((a, i) => (
-            <span key={i} className="alert-pill">{a.customerName} — {a.medicineName}</span>
+            <span key={i} className="alert-pill">{a.customer_name} — {a.medicine_name}</span>
           ))}
         </div>
       )}
@@ -180,10 +180,10 @@ export default function AdminPanel() {
                 {orders.map(o => (
                   <tr key={o.id}>
                     <td className="order-id">#{o.id}</td>
-                    <td>{o.customerName}</td>
-                    <td>{o.medicineName}</td>
+                    <td>{o.customer_name}</td>
+                    <td>{o.medicine_name}</td>
                     <td>{o.quantity}</td>
-                    <td>₹{(getPrice(o.medicineName) * o.quantity).toFixed(2)}</td>
+                    <td>₹{(getPrice(o.medicine_name) * o.quantity).toFixed(2)}</td>
                     <td><Badge status={o.status} /></td>
                     <td>
                       <select

@@ -2,7 +2,7 @@ import { useState } from "react";
 import ChatInterface from "./components/ChatInterface";
 import AdminPanel from "./components/AdminPanel";
 
-const CUSTOMERS = ["Rahul Sharma", "Priya Patel", "Amit Kumar", "Sneha Rao"];
+const CUSTOMERS = ["Rahul Sharma", "Priya Patel", "Amit Verma"];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("chat");
